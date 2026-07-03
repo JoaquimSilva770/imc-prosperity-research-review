@@ -1,6 +1,6 @@
-# Private Components Not Included
+# Publication Boundary
 
-I keep this repo public-safe. It includes selected real competition data, curated research summaries, signal scorecards, replay summaries, and stress-test tables. It does not copy final competition strategies, upload candidates, raw replay logs, platform logs, private handoffs, or deployable trader implementations.
+I keep this repo focused on research review. It includes selected real competition data, curated research summaries, signal scorecards, replay summaries, and stress-test tables. It does not copy final competition strategies, upload candidates, raw replay logs, platform logs, working archives, or submission-ready trader implementations.
 
 ## Excluded Strategy Code
 
@@ -25,9 +25,9 @@ I keep this repo public-safe. It includes selected real competition data, curate
 |---|---|---|
 | `outputs/round*/**/*.log` | Raw platform and replay logs expose implementation details and platform-specific behavior | High |
 | `outputs/round*/**/fill_log*.csv` | Full fill-level traces can reveal exact execution logic | High |
-| `outputs/round*/**/candidate_files/` | Candidate trader source files are deployable or near-deployable | High |
-| `archive/` | Handoffs, old strategy packs, screenshots, and personal artifacts | High |
-| `*.zip` handoff bundles | Bundled private strategy and result artifacts | High |
+| `outputs/round*/**/candidate_files/` | Candidate trader source files are submission-ready or close to it | High |
+| `archive/` | Working bundles, old strategy packs, screenshots, and personal artifacts | High |
+| `*.zip` archive bundles | Bundled strategy and result artifacts | High |
 
 ## Included Aggregated Research Outputs
 
@@ -36,15 +36,15 @@ I do include selected aggregated outputs when they make the research process leg
 - Round 3 signal rankings, IV residual summaries, markout tables, and fill-attribution summaries
 - Round 5 candidate boards, replay summaries, fill-quality summaries, deterministic stress tables, and MC-lite summaries
 
-These are included because the competition is over and they show research discipline without publishing the deployable implementation.
+These are included because the competition is over and they show research discipline without publishing the complete implementation.
 
 ## Excluded Backtest Artifacts
 
 | Original Path | Reason Excluded | Sensitivity |
 |---|---|---|
 | Full raw fill logs and product-level trade traces | Too close to implementation behavior | High |
-| Upload manifests and platform decision packs | Too close to private competition workflow | High |
-| Exact candidate source files | Deployable strategy logic | High |
+| Upload manifests and decision packs | Too close to the competition workflow | High |
+| Exact candidate source files | Submission-ready strategy logic | High |
 
 ## Excluded Competition-Specific Artifacts
 
@@ -52,4 +52,4 @@ These are included because the competition is over and they show research discip
 |---|---|---|
 | Full `data/round*/raw/` archive | Only selected compact files are included; full raw archives are unnecessary | Medium |
 | `notebooks/round*/` | Real exploration notebooks contain strategy reasoning and result interpretation | High |
-| `datamodel`-dependent trader files | Deployable competition-environment logic | High |
+| `datamodel`-dependent trader files | Submission-ready competition-environment logic | High |

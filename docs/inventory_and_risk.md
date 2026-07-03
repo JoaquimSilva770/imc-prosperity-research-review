@@ -4,7 +4,7 @@ Inventory is central to market making.
 
 Holding inventory can be useful when fair value is moving in your favour, but it can also hide adverse selection, stale quotes, or poor exit discipline. I track inventory directly instead of only looking at realised P&L.
 
-Useful public-safe diagnostics:
+Useful diagnostics:
 
 - maximum absolute inventory
 - average absolute inventory
@@ -16,4 +16,3 @@ Useful public-safe diagnostics:
 - side imbalance
 
 These diagnostics make it harder to mistake risk accumulation for trading skill.
-

@@ -1,4 +1,4 @@
-"""Public-safe failure-mode diagnostics."""
+"""Failure-mode diagnostics for market-making research."""
 
 from __future__ import annotations
 
@@ -41,4 +41,3 @@ def variant_scorecard(variants: pd.DataFrame) -> pd.DataFrame:
         - 0.01 * frame["turnover"]
     )
     return frame.sort_values("quality_score", ascending=False).reset_index(drop=True)
-

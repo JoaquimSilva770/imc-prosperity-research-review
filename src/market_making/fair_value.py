@@ -1,4 +1,4 @@
-"""Public-safe placeholder fair-value functions."""
+"""Simple fair-value functions for market-making research."""
 
 from __future__ import annotations
 
@@ -28,4 +28,3 @@ def fair_value_error(frame: pd.DataFrame, *, mid_col: str = "mid_price", fair_co
     """Measure how far the current mid is from the estimated fair value."""
 
     return frame[mid_col] - frame[fair_col]
-
