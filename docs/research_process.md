@@ -2,7 +2,7 @@
 
 I treat a trading challenge as a research process, not just a code-golf exercise to maximise one score.
 
-The workflow I want to show publicly:
+The workflow I use:
 
 1. Start with a market hypothesis.
 2. Build a synthetic market where the mechanics are visible.
@@ -12,5 +12,4 @@ The workflow I want to show publicly:
 6. Diagnose failure modes before comparing strategy variants.
 7. Treat robustness and risk control as first-class outputs.
 
-The original competition work used real challenge data and exact strategy variants. This public repo uses synthetic data so the process can be reviewed without publishing the submission.
-
+The repo uses a mix of curated competition summaries and synthetic examples so the process can be reviewed without publishing a complete submission.

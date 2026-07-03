@@ -1,6 +1,6 @@
 # Publication Boundary
 
-I keep this repo focused on research review. It includes selected real competition data, curated research summaries, signal scorecards, replay summaries, and stress-test tables. It does not copy final competition strategies, upload candidates, raw replay logs, platform logs, working archives, or submission-ready trader implementations.
+I keep this repo focused on research review. It includes selected real competition data, curated research summaries, signal scorecards, replay summaries, and stress-test tables. It does not include final competition strategies, submission bundles, full execution traces, strategy archives, or submission-ready trader implementations.
 
 ## Excluded Strategy Code
 
@@ -8,7 +8,7 @@ I keep this repo focused on research review. It includes selected real competiti
 |---|---|---|
 | `src/round3/candidates/` | Candidate trader logic and exact implementation variants | High |
 | `src/round3/final/` | Final fused competition trader | High |
-| `src/round4/trader_*.py` | Actual Round 4 strategy variants and upload files | High |
+| `src/round4/trader_*.py` | Actual Round 4 strategy variants and submission files | High |
 | `src/round5/trader_*.py` | Later strategy variants and research logic | High |
 
 ## Excluded Parameters
@@ -19,14 +19,14 @@ I keep this repo focused on research review. It includes selected real competiti
 | `tools/replay_*` | Replay harnesses reference exact strategy versions and parameters | High |
 | `src/round*/` strategy files | Exact fair-value, quote, sizing, and risk constants | High |
 
-## Excluded Logs / Fills / Outputs
+## Excluded Execution Traces And Outputs
 
 | Original Path | Reason Excluded | Sensitivity |
 |---|---|---|
-| `outputs/round*/**/*.log` | Raw platform and replay logs expose implementation details and platform-specific behavior | High |
+| `outputs/round*/**/*.log` | Full execution traces expose implementation details and environment-specific behavior | High |
 | `outputs/round*/**/fill_log*.csv` | Full fill-level traces can reveal exact execution logic | High |
 | `outputs/round*/**/candidate_files/` | Candidate trader source files are submission-ready or close to it | High |
-| `archive/` | Working bundles, old strategy packs, screenshots, and personal artifacts | High |
+| `archive/` | Strategy bundles, old strategy packs, screenshots, and personal artifacts | High |
 | `*.zip` archive bundles | Bundled strategy and result artifacts | High |
 
 ## Included Aggregated Research Outputs
@@ -43,7 +43,7 @@ These are included because the competition is over and they show research discip
 | Original Path | Reason Excluded | Sensitivity |
 |---|---|---|
 | Full raw fill logs and product-level trade traces | Too close to implementation behavior | High |
-| Upload manifests and decision packs | Too close to the competition workflow | High |
+| Submission manifests and decision packs | Too close to the competition workflow | High |
 | Exact candidate source files | Submission-ready strategy logic | High |
 
 ## Excluded Competition-Specific Artifacts
