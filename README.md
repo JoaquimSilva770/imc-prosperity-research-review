@@ -66,10 +66,18 @@ I keep this layer intentionally small. It is enough to show real market structur
 imc-prosperity-research-review/
   docs/                 Research notes and methodology
   competition_data/     Curated real competition data and summaries
-  notebooks/            Synthetic notebook examples
+  notebooks/            Public-facing research notebooks
   src/                  Reusable public-safe modules
   tests/                Unit tests for core mechanics
 ```
+
+## Notebooks
+
+The notebook layer is designed to read like a research review rather than a hidden strategy dump:
+
+- `01_round1_market_structure_review.ipynb`: raw Round 1 market structure, spreads, depth, trade activity, and product profiles
+- `02_round5_family_and_trend_review.ipynb`: Round 5 family profiles, correlation stability, lead-lag notes, and fair-value hypotheses
+- `03_strategy_variant_diagnostics.ipynb`: synthetic strategy-variant diagnostics for fills, inventory, P&L attribution, drawdown, and failure flags
 
 ## Setup
 
