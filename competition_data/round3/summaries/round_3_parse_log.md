@@ -1,7 +1,7 @@
 # Round 3 parse log
 
 - Generated at: `2026-04-24T15:26:21`
-- Bundle zip: `/Users/joaquimsilva/Desktop/round3_full_ingestion_bundle.zip`
+- Bundle zip: `private_source_bundle_not_included`
 - Price rows total: `360000`
 - Trade rows total: `4048`
 - Price duplicates on (`source_day`, `timestamp`, `symbol`): `0`
