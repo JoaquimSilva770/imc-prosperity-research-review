@@ -1,8 +1,6 @@
 {
-  "generated_at": "2026-04-24T15:26:21",
   "status": "passed",
   "round": 3,
-  "source_bundle_zip": "private_source_bundle_not_included",
   "expected": {
     "price_files": 3,
     "trade_files": 3,

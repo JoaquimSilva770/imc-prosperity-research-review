@@ -1,6 +1,6 @@
 # Notebooks
 
-These notebooks are the public-facing research walk-throughs for the repo.
+These notebooks are the research walk-throughs for the repo.
 
 The notebooks mix real curated competition summaries with synthetic execution mechanics. I use real tables for the research trail and synthetic fills when the goal is to isolate mechanics rather than publish a complete strategy.
 
@@ -29,4 +29,4 @@ The notebooks mix real curated competition summaries with synthetic execution me
    - reviews replay summaries, hardening checks, fill quality, active mean reversion, and stress tables
    - emphasizes robustness checks instead of known-day max P&L
 
-The notebooks do not import final strategy files, raw replay logs, upload candidates, submission-ready order logic, or leaderboard results.
+The notebooks do not import final strategy files, full execution traces, submission bundles, submission-ready order logic, or leaderboard results.

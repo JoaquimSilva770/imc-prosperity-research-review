@@ -1,6 +1,6 @@
 # Competition Review
 
-I include selected real competition data to make the review concrete. The public repo still avoids final strategy code and exact upload logic.
+I include selected real competition data to make the review concrete. The repo focuses on research process rather than final strategy code or exact submission mechanics.
 
 ## What I Include
 
@@ -20,7 +20,7 @@ Round 1 is useful for learning the mechanics:
 - trade activity versus quoted liquidity
 - simple market-making intuition
 
-The useful public lesson is not a final rule. It is the process of turning raw order-book columns into interpretable features.
+The useful lesson is not a final rule. It is the process of turning raw order-book columns into interpretable features.
 
 ### Round 2: Multi-Product Research Discipline
 
@@ -38,14 +38,14 @@ That separation matters because a strategy can look good in aggregate while bein
 
 ### Round 3: Underlying And Voucher Relationships
 
-Round 3 introduced a stronger structural research problem. The public summaries show how I looked at:
+Round 3 introduced a stronger structural research problem. The summaries show how I looked at:
 
 - an underlying product
 - related voucher-style products
 - strike-style metadata
 - option-surface snapshots
 - trade activity by symbol
-- data quality and parsing checks
+- data quality checks
 
 The useful trend was that related products needed to be analysed as a surface, not as isolated instruments. Mispricing ideas only make sense after checking structure, liquidity, spread, and capacity.
 
@@ -64,7 +64,7 @@ Round 5 had 50 products across obvious structural families. I include high-level
 
 The main takeaway was that structural groupings are only the first pass. A family label is not a trading rule. The research process has to check stability across days, liquidity, depth, spread, and residual behaviour before turning an idea into a strategy candidate.
 
-## Public Interpretation
+## Interpretation
 
 The real-data layer shows what I looked for:
 
@@ -76,4 +76,3 @@ The real-data layer shows what I looked for:
 - clear failure modes
 
 I do not publish the final implementation choices that converted those observations into competition submissions.
-

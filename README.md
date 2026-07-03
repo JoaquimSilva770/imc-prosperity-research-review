@@ -4,7 +4,7 @@ I built this as a public review of my IMC Prosperity trading-challenge research 
 
 The repo focuses on the parts of algorithmic trading research that matter beyond one competition submission: market structure, fair-value thinking, options-style relative value, inventory risk, P&L attribution, execution diagnostics, stress testing, and implementation discipline.
 
-I include a curated layer of real competition data, research summaries, signal scorecards, replay summaries, and stress-test tables where they help explain the process. I do not include final competition strategy code, raw platform logs, submission-ready order logic, upload bundles, or working archives.
+I include a curated layer of real competition data, research summaries, signal scorecards, replay summaries, and stress-test tables where they help explain the process. I do not include final competition strategy code, execution traces, submission-ready order logic, submission bundles, or strategy archives.
 
 ## Research Focus
 
@@ -43,12 +43,12 @@ I keep the actual competition work separate. In particular, I exclude:
 - exact quote logic
 - exact thresholds and fair-value formulas
 - exact position limits and order sizing
-- upload candidates
-- raw replay logs and platform logs
+- submission bundles
+- full execution traces
 - archived working bundles and submission-ready files
-- leaderboard or platform result output
+- leaderboard results
 
-See [PRIVATE_NOT_INCLUDED.md](PRIVATE_NOT_INCLUDED.md) for the exclusion ledger.
+See [PUBLICATION_BOUNDARY.md](PUBLICATION_BOUNDARY.md) for the publication boundary.
 
 ## Real Competition Data Included
 
@@ -61,7 +61,7 @@ The `competition_data/` folder contains selected research artifacts:
 - `round5/reports/`: high-level Round 5 product profiles, family groupings, correlation summaries, and validation notes
 - `round5/research_outputs/`: selected candidate boards, replay summaries, fill-quality checks, and stress summaries
 
-I keep this layer curated. It is enough to show real market structure and research takeaways without turning the repo into an archive of raw logs, upload candidates, and working files.
+I keep this layer curated. It is enough to show real market structure and research takeaways without turning the repo into an archive of execution traces, submission bundles, and strategy files.
 
 ## Repository Layout
 
