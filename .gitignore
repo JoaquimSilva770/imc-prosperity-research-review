@@ -20,3 +20,8 @@ __pycache__/
 *.pyc
 .DS_Store
 
+!competition_data/
+!competition_data/**/
+!competition_data/**/*.csv
+!competition_data/**/*.json
+!competition_data/**/*.md

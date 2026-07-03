@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-04-24T15:26:21",
+  "status": "passed",
+  "round": 3,
+  "source_bundle_zip": "/Users/joaquimsilva/Desktop/round3_full_ingestion_bundle.zip",
+  "expected": {
+    "price_files": 3,
+    "trade_files": 3,
+    "price_rows_per_day": 120000,
+    "timestamps_per_day": 10000,
+    "timestamp_min": 0,
+    "timestamp_max": 999900,
+    "timestamp_step": 100,
+    "symbols_per_day": 12,
+    "price_rows_total": 360000,
+    "trade_rows_total": 4048
+  },
+  "observed": {
+    "price_file_count": 3,
+    "trade_file_count": 3,
+    "price_rows_total": 360000,
+    "trade_rows_total": 4048,
+    "price_rows_by_day": {
+      "0": 120000,
+      "1": 120000,
+      "2": 120000
+    },
+    "timestamps_by_day": {
+      "0": 10000,
+      "1": 10000,
+      "2": 10000
+    },
+    "symbols_by_day": {
+      "0": [
+        "HYDROGEL_PACK",
+        "VELVETFRUIT_EXTRACT",
+        "VEV_4000",
+        "VEV_4500",
+        "VEV_5000",
+        "VEV_5100",
+        "VEV_5200",
+        "VEV_5300",
+        "VEV_5400",
+        "VEV_5500",
+        "VEV_6000",
+        "VEV_6500"
+      ],
+      "1": [
+        "HYDROGEL_PACK",
+        "VELVETFRUIT_EXTRACT",
+        "VEV_4000",
+        "VEV_4500",
+        "VEV_5000",
+        "VEV_5100",
+        "VEV_5200",
+        "VEV_5300",
+        "VEV_5400",
+        "VEV_5500",
+        "VEV_6000",
+        "VEV_6500"
+      ],
+      "2": [
+        "HYDROGEL_PACK",
+        "VELVETFRUIT_EXTRACT",
+        "VEV_4000",
+        "VEV_4500",
+        "VEV_5000",
+        "VEV_5100",
+        "VEV_5200",
+        "VEV_5300",
+        "VEV_5400",
+        "VEV_5500",
+        "VEV_6000",
+        "VEV_6500"
+      ]
+    },
+    "duplicate_price_rows": 0,
+    "mid_price_rows_checked": 360000,
+    "mid_price_mismatch_count": 0,
+    "voucher_strike_mismatch_count": 0,
+    "trade_rows_by_day": {
+      "0": 1308,
+      "1": 1407,
+      "2": 1333
+    },
+    "trade_symbols_present": [
+      "HYDROGEL_PACK",
+      "VELVETFRUIT_EXTRACT",
+      "VEV_4000",
+      "VEV_4500",
+      "VEV_5000",
+      "VEV_5100",
+      "VEV_5200",
+      "VEV_5300",
+      "VEV_5400",
+      "VEV_5500",
+      "VEV_6000",
+      "VEV_6500"
+    ]
+  }
+}

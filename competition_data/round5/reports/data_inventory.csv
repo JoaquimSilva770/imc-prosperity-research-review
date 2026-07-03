@@ -1,0 +1,4 @@
+day,price_file,trade_file,price_file_exists,trade_file_exists,price_schema_ok,trade_schema_ok,price_product_count,trade_product_count,first_timestamp,last_timestamp,timestamp_count,full_timestamp_coverage_0_999900,all_rows_round5_day,older_round_data_included
+2,/Users/joaquimsilva/Desktop/Prosperity 4/Project/data/round5/raw/prices_round_5_day_2.csv,/Users/joaquimsilva/Desktop/Prosperity 4/Project/data/round5/raw/trades_round_5_day_2.csv,True,True,True,True,50,50,0,999900,10000,True,True,False
+3,/Users/joaquimsilva/Desktop/Prosperity 4/Project/data/round5/raw/prices_round_5_day_3.csv,/Users/joaquimsilva/Desktop/Prosperity 4/Project/data/round5/raw/trades_round_5_day_3.csv,True,True,True,True,50,50,0,999900,10000,True,True,False
+4,/Users/joaquimsilva/Desktop/Prosperity 4/Project/data/round5/raw/prices_round_5_day_4.csv,/Users/joaquimsilva/Desktop/Prosperity 4/Project/data/round5/raw/trades_round_5_day_4.csv,True,True,True,True,50,50,0,999900,10000,True,True,False

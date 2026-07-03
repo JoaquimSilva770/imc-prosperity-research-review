@@ -1,6 +1,6 @@
 # Private Components Not Included
 
-I keep this repo synthetic and public-safe. It does not copy final competition strategies, upload candidates, exact parameter values, replay logs, or platform results.
+I keep this repo public-safe. It includes selected real competition data and high-level research summaries, but it does not copy final competition strategies, upload candidates, exact parameter values, replay logs, or platform results.
 
 ## Excluded Strategy Code
 
@@ -38,7 +38,6 @@ I keep this repo synthetic and public-safe. It does not copy final competition s
 
 | Original Path | Reason Excluded | Sensitivity |
 |---|---|---|
-| `data/round*/raw/` | Original competition datasets are not needed for a synthetic public review | Medium |
+| Full `data/round*/raw/` archive | Only selected compact files are included; full raw archives are unnecessary | Medium |
 | `notebooks/round*/` | Real exploration notebooks contain strategy reasoning and result interpretation | High |
 | `datamodel`-dependent trader files | Deployable competition-environment logic | High |
-
