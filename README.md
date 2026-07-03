@@ -1,0 +1,89 @@
+# IMC Prosperity Research Review
+
+I built this as a public review of my IMC Prosperity trading-challenge research process.
+
+The repo focuses on the parts of algorithmic trading research that matter beyond one competition submission: market-making structure, fair-value thinking, inventory risk, P&L attribution, execution diagnostics, and implementation discipline.
+
+All examples use synthetic data. I do not include final competition strategy code, exact parameters, deployable order logic, exact P&L, leaderboard output, or competition-specific edge.
+
+## Research Focus
+
+The central question is:
+
+> How do I evaluate a market-making strategy beyond headline P&L?
+
+I break that into practical research problems:
+
+- How do fair-value estimates translate into quotes?
+- How does inventory change realised and mark-to-market P&L?
+- When does spread capture become adverse selection?
+- Which diagnostics reveal overtrading, stale fair value, or bad cost assumptions?
+- How should strategy variants be compared without only ranking by total P&L?
+
+## What I Show Here
+
+- synthetic order-book and fill generation
+- placeholder fair-value estimates
+- generic quote scaffolding around fair value
+- inventory tracking and risk summaries
+- P&L decomposition into realised, mark-to-market, spread capture, costs, and inventory penalty
+- diagnostics for common strategy failure modes
+- clean notebook-style research flow backed by reusable Python modules
+- tests for the core mechanics
+
+## What I Exclude
+
+I keep the actual competition work separate. In particular, I exclude:
+
+- final strategy code
+- exact quote logic
+- exact thresholds and fair-value formulas
+- exact position limits and order sizing
+- upload candidates
+- replay logs and fills that reveal logic
+- exact P&L by strategy version
+- leaderboard or platform result output
+- competition-specific alpha
+
+See [PRIVATE_NOT_INCLUDED.md](PRIVATE_NOT_INCLUDED.md) for the exclusion ledger.
+
+## Repository Layout
+
+```text
+imc-prosperity-research-review/
+  docs/                 Research notes and methodology
+  notebooks/            Synthetic notebook examples
+  src/                  Reusable public-safe modules
+  tests/                Unit tests for core mechanics
+```
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Run the tests:
+
+```bash
+PYTHONPATH=src pytest
+```
+
+## Example Usage
+
+```python
+from simulation.synthetic_order_book import make_synthetic_market
+from market_making.fair_value import rolling_fair_value
+from market_making.quote_skeleton import make_inventory_aware_quote
+
+market = make_synthetic_market(seed=11)
+market["fair_value"] = rolling_fair_value(market["mid_price"], window=20)
+quote = make_inventory_aware_quote(fair_value=0.50, base_spread=0.04, inventory=3)
+```
+
+## Disclaimer
+
+I present this as an educational and sanitised research review. It is not financial advice, not a live trading strategy, and not a deployable IMC Prosperity submission. The examples use synthetic data so the research structure is visible without publishing competition logic.
+
