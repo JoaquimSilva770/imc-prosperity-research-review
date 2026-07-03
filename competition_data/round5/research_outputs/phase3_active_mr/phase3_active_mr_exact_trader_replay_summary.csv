@@ -1,0 +1,2 @@
+strategy_file,day2_pnl,day3_pnl,day4_pnl,total_pnl,worst_day_pnl,fills,turnover,max_drawdown,final_abs_inventory_day2,final_abs_inventory_day3,final_abs_inventory_day4,products_at_cap_day2,products_at_cap_day3,products_at_cap_day4,traderdata_max_chars,traderdata_p95_chars,continue_flag,notes
+src/round5/trader_round5_v1_active_mr.py,184520.0,113130.0,118344.0,415994.0,113130.0,15428,156197404.0,45983.0,500,492,500,50,49,50,59,59.0,True,"exact Trader-class replay; rolling buffers are instance state, traderData is compact diagnostics"

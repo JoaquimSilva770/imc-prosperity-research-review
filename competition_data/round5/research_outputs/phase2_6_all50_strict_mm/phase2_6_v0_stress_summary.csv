@@ -1,0 +1,10 @@
+stress_label,fill_probability,one_tick_worse_fill,delayed_signal,wider_spread_gate,inventory_cap,end_day_reduce_only_last_100k,day2_pnl,day3_pnl,day4_pnl,total_pnl,worst_day_pnl,fills,max_drawdown,red_flag,notes
+base_fill_100,1.0,False,False,False,10,False,12036.5,8747.5,13238.0,34022.0,8747.5,1730,18786.0,False,stress only; no retuning after results
+fill_haircut_75,0.75,False,False,False,10,False,12622.5,2602.5,2892.5,18117.5,2602.5,1310,20167.0,False,stress only; no retuning after results
+fill_haircut_50,0.5,False,False,False,10,False,2988.0,996.5,14767.5,18752.0,996.5,899,22358.0,False,stress only; no retuning after results
+fill_haircut_25,0.25,False,False,False,10,False,-741.0,3355.0,11630.5,14244.5,-741.0,449,20445.0,False,stress only; no retuning after results
+one_tick_worse_fill,1.0,True,False,False,10,False,9900.0,6093.0,11659.0,27652.0,6093.0,1864,19812.0,False,stress only; no retuning after results
+delayed_signal_one_timestamp,1.0,False,True,False,10,False,133.5,3590.0,10685.5,14409.0,133.5,1078,23256.0,False,stress only; no retuning after results
+wider_spread_gate,1.0,False,False,True,10,False,12036.5,8747.5,13238.0,34022.0,8747.5,1730,18786.0,False,stress only; no retuning after results
+lower_inventory_cap_5,1.0,False,False,False,5,False,717.5,7685.5,2781.0,11184.0,717.5,1643,12817.0,False,stress only; no retuning after results
+end_day_reduce_only_last_100k,1.0,False,False,False,10,True,11458.0,9737.0,15820.5,37015.5,9737.0,1551,19111.0,False,stress only; no retuning after results

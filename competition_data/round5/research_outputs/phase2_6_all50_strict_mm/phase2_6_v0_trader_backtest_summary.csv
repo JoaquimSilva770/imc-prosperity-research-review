@@ -1,0 +1,5 @@
+strategy_file,product,family,day2_pnl,day3_pnl,day4_pnl,total_pnl,worst_day_pnl,max_drawdown,fills,turnover,final_inventory_day2,final_inventory_day3,final_inventory_day4,max_inventory,continue_flag,notes
+src/round5/trader_round5_v0_passive_mm.py,SLEEP_POD_POLYESTER,SLEEP_POD,7210.0,1093.5,3298.0,11601.5,1093.5,4902.5,481,5742337.0,2,-3,-2,7,True,conservative strict replay of v0 dynamic multi-window rules
+src/round5/trader_round5_v0_passive_mm.py,SLEEP_POD_NYLON,SLEEP_POD,1778.0,2473.5,1329.0,5580.5,1329.0,2728.0,445,4277276.0,-4,5,6,7,True,conservative strict replay of v0 dynamic multi-window rules
+src/round5/trader_round5_v0_passive_mm.py,SLEEP_POD_SUEDE,SLEEP_POD,1336.0,3912.0,1398.5,6646.5,1336.0,5269.5,401,4554043.0,7,5,3,7,True,conservative strict replay of v0 dynamic multi-window rules
+src/round5/trader_round5_v0_passive_mm.py,UV_VISOR_ORANGE,UV_VISOR,1712.5,1268.5,7212.5,10193.5,1268.5,5886.0,403,4193164.0,5,-1,1,7,True,conservative strict replay of v0 dynamic multi-window rules

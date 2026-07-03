@@ -2,9 +2,9 @@
 
 I built this as a public review of my IMC Prosperity trading-challenge research process.
 
-The repo focuses on the parts of algorithmic trading research that matter beyond one competition submission: market-making structure, fair-value thinking, inventory risk, P&L attribution, execution diagnostics, and implementation discipline.
+The repo focuses on the parts of algorithmic trading research that matter beyond one competition submission: market structure, fair-value thinking, options-style relative value, inventory risk, P&L attribution, execution diagnostics, stress testing, and implementation discipline.
 
-I include a small curated layer of real competition data and research summaries where it helps explain the process. I do not include final competition strategy code, exact parameters, deployable order logic, exact P&L by strategy version, leaderboard output, or competition-specific edge.
+I include a curated layer of real competition data, research summaries, signal scorecards, replay summaries, and stress-test tables where they help explain the process. I do not include final competition strategy code, raw platform logs, deployable order logic, upload bundles, or private handoffs.
 
 ## Research Focus
 
@@ -19,6 +19,7 @@ I break that into practical research problems:
 - When does spread capture become adverse selection?
 - Which diagnostics reveal overtrading, stale fair value, or bad cost assumptions?
 - How should strategy variants be compared without only ranking by total P&L?
+- When does a clean structural relationship fail once spread, fills, and inventory are added?
 
 ## What I Show Here
 
@@ -31,7 +32,8 @@ I break that into practical research problems:
 - clean notebook-style research flow backed by reusable Python modules
 - tests for the core mechanics
 - curated real competition data from selected rounds
-- high-level round review notes and trend summaries
+- Round 3 voucher-surface, signal-ranking, markout, and fill-attribution summaries
+- Round 5 candidate boards, replay summaries, fill-quality checks, and stress-test tables
 
 ## What I Exclude
 
@@ -42,10 +44,9 @@ I keep the actual competition work separate. In particular, I exclude:
 - exact thresholds and fair-value formulas
 - exact position limits and order sizing
 - upload candidates
-- replay logs and fills that reveal logic
-- exact P&L by strategy version
+- raw replay logs and platform logs
+- zipped handoffs and deployable bundles
 - leaderboard or platform result output
-- competition-specific alpha
 
 See [PRIVATE_NOT_INCLUDED.md](PRIVATE_NOT_INCLUDED.md) for the exclusion ledger.
 
@@ -56,9 +57,11 @@ The `competition_data/` folder contains selected public-safe artifacts:
 - `round1/`: raw Round 1 price and trade CSVs
 - `round2/`: raw Round 2 price and trade CSVs
 - `round3/summaries/`: curated Round 3 metadata, option-surface summaries, and activity summaries
+- `round3/research_outputs/`: selected signal rankings, IV residual summaries, markouts, and fill-attribution tables
 - `round5/reports/`: high-level Round 5 product profiles, family groupings, correlation summaries, and validation notes
+- `round5/research_outputs/`: selected candidate boards, replay summaries, fill-quality checks, and stress summaries
 
-I keep this layer intentionally small. It is enough to show real market structure and research takeaways without turning the repo into a dump of logs, fills, upload candidates, and result files.
+I keep this layer curated. It is enough to show real market structure and research takeaways without turning the repo into a dump of raw logs, upload candidates, and private working files.
 
 ## Repository Layout
 
@@ -78,6 +81,8 @@ The notebook layer is designed to read like a research review rather than a hidd
 - `01_round1_market_structure_review.ipynb`: raw Round 1 market structure, spreads, depth, trade activity, and product profiles
 - `02_round5_family_and_trend_review.ipynb`: Round 5 family profiles, correlation stability, lead-lag notes, and fair-value hypotheses
 - `03_strategy_variant_diagnostics.ipynb`: synthetic strategy-variant diagnostics for fills, inventory, P&L attribution, drawdown, and failure flags
+- `04_round3_voucher_surface_signal_review.ipynb`: Round 3 voucher-surface structure, signal ranking, IV residuals, markouts, and strike-allocation decisions
+- `05_round5_execution_research_pipeline.ipynb`: Round 5 research funnel from discovery to execution replay, hardening, active mean reversion, and stress testing
 
 ## Setup
 
@@ -107,4 +112,4 @@ quote = make_inventory_aware_quote(fair_value=0.50, base_spread=0.04, inventory=
 
 ## Disclaimer
 
-I present this as an educational and sanitised research review. It is not financial advice, not a live trading strategy, and not a deployable IMC Prosperity submission. The examples use synthetic data so the research structure is visible without publishing competition logic.
+I present this as an educational and sanitised research review. It is not financial advice, not a live trading strategy, and not a deployable IMC Prosperity submission. Some notebooks use real curated competition summaries; the reusable strategy mechanics remain public-safe and non-deployable.
