@@ -4,7 +4,7 @@ I built this as a public review of my IMC Prosperity trading-challenge research 
 
 The repo focuses on the parts of algorithmic trading research that matter beyond one competition submission: market-making structure, fair-value thinking, inventory risk, P&L attribution, execution diagnostics, and implementation discipline.
 
-All examples use synthetic data. I do not include final competition strategy code, exact parameters, deployable order logic, exact P&L, leaderboard output, or competition-specific edge.
+I include a small curated layer of real competition data and research summaries where it helps explain the process. I do not include final competition strategy code, exact parameters, deployable order logic, exact P&L by strategy version, leaderboard output, or competition-specific edge.
 
 ## Research Focus
 
@@ -30,6 +30,8 @@ I break that into practical research problems:
 - diagnostics for common strategy failure modes
 - clean notebook-style research flow backed by reusable Python modules
 - tests for the core mechanics
+- curated real competition data from selected rounds
+- high-level round review notes and trend summaries
 
 ## What I Exclude
 
@@ -47,11 +49,23 @@ I keep the actual competition work separate. In particular, I exclude:
 
 See [PRIVATE_NOT_INCLUDED.md](PRIVATE_NOT_INCLUDED.md) for the exclusion ledger.
 
+## Real Competition Data Included
+
+The `competition_data/` folder contains selected public-safe artifacts:
+
+- `round1/`: raw Round 1 price and trade CSVs
+- `round2/`: raw Round 2 price and trade CSVs
+- `round3/summaries/`: curated Round 3 metadata, option-surface summaries, and activity summaries
+- `round5/reports/`: high-level Round 5 product profiles, family groupings, correlation summaries, and validation notes
+
+I keep this layer intentionally small. It is enough to show real market structure and research takeaways without turning the repo into a dump of logs, fills, upload candidates, and result files.
+
 ## Repository Layout
 
 ```text
 imc-prosperity-research-review/
   docs/                 Research notes and methodology
+  competition_data/     Curated real competition data and summaries
   notebooks/            Synthetic notebook examples
   src/                  Reusable public-safe modules
   tests/                Unit tests for core mechanics
@@ -86,4 +100,3 @@ quote = make_inventory_aware_quote(fair_value=0.50, base_spread=0.04, inventory=
 ## Disclaimer
 
 I present this as an educational and sanitised research review. It is not financial advice, not a live trading strategy, and not a deployable IMC Prosperity submission. The examples use synthetic data so the research structure is visible without publishing competition logic.
-
