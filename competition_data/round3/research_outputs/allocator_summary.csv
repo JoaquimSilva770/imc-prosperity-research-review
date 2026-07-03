@@ -1,0 +1,16 @@
+metric,value,note
+chosen_count_VEV_5200,3,Number of conservative allocator trace rows where this symbol was selected.
+chosen_count_VEV_5300,12,Number of conservative allocator trace rows where this symbol was selected.
+chosen_count_VEV_5400,3,Number of conservative allocator trace rows where this symbol was selected.
+chosen_count_VEV_5500,2,Number of conservative allocator trace rows where this symbol was selected.
+chosen_action_VEV_5200:sell_rich,3,Symbol/action selection count.
+chosen_action_VEV_5300:sell_rich,12,Symbol/action selection count.
+chosen_action_VEV_5400:buy_cheap,3,Symbol/action selection count.
+chosen_action_VEV_5500:sell_rich,2,Symbol/action selection count.
+local_pnl_trader_round3_lead_391869_reference.py,2537.0,Local safety replay; dominant symbol VEV_5300.
+local_pnl_trader_round3_dynamic_vev_allocator_conservative.py,70.0,Local safety replay; dominant symbol VEV_5300.
+local_pnl_trader_round3_dynamic_vev_allocator_capacity_expanded.py,-42.5,Local safety replay; dominant symbol VEV_5300.
+local_pnl_trader_round3_vev5300_lead_dynamic_satellite.py,2547.0,Local safety replay; dominant symbol VEV_5300.
+local_pnl_trader_round3_dynamic_vev_rich_only.py,-220.0,Local safety replay; dominant symbol VEV_5300.
+local_pnl_trader_round3_dynamic_midstrikes_vfe0x.py,-42.5,Local safety replay; dominant symbol VEV_5300.
+dynamic_candidate_count,5,Number of dynamic allocator candidates created.

@@ -1,0 +1,15 @@
+stress_label,seed_count,day2_pnl_mean,day3_pnl_mean,day4_pnl_mean,total_pnl_mean,worst_day_pnl_mean,total_pnl_min,worst_day_pnl_min,fills_mean,max_drawdown_mean,terminal_abs_inventory_mean,red_flag,notes
+base,1,184520.0,113130.0,118344.0,415994.0,113130.0,415994.0,113130.0,15428.0,45983.0,1492.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+delayed_signal_1_timestamp,1,185308.0,110583.0,117292.0,413183.0,110583.0,413183.0,110583.0,15406.0,46213.0,1494.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+delayed_signal_2_timestamps,1,192926.0,109924.0,116246.0,419096.0,109924.0,419096.0,109924.0,15404.0,46471.0,1496.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+cap_5,1,90510.0,55442.0,60999.0,206951.0,55442.0,206951.0,55442.0,7718.0,22577.5,748.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+cap_10,1,184520.0,113130.0,118344.0,415994.0,113130.0,415994.0,113130.0,15428.0,45983.0,1492.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+clip_1,1,188816.0,107927.0,116560.0,413303.0,107927.0,413303.0,107927.0,15424.0,46605.0,1496.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+clip_2,1,184520.0,113130.0,118344.0,415994.0,113130.0,415994.0,113130.0,15428.0,45983.0,1492.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+clip_5,1,180302.0,109301.0,122602.0,412205.0,109301.0,412205.0,109301.0,15440.0,44890.0,1500.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+flatten_after_900000,1,157730.0,118468.0,78044.0,354242.0,78044.0,354242.0,78044.0,15380.0,42345.0,0.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+flatten_after_800000,1,144138.0,103532.0,46888.0,294558.0,46888.0,294558.0,46888.0,13892.0,41575.0,0.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+worse_fill_price_plus_1_without_changing_fill_event,1,179280.0,107962.0,113324.0,400566.0,107962.0,400566.0,107962.0,15428.0,0.0,1492.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+worse_fill_price_plus_2_without_changing_fill_event,1,174040.0,102794.0,108304.0,385138.0,102794.0,385138.0,102794.0,15428.0,0.0,1492.0,False,exact Trader-class stress; random-drop variants use deterministic seeds
+random_drop_10pct_timestamps,10,160021.5,97426.0,110368.0,367815.5,90136.9,338137.0,67379.0,13881.2,0.0,1375.2,False,exact Trader-class stress; random-drop variants use deterministic seeds
+random_drop_25pct_timestamps,10,111637.8,99535.1,75618.5,286791.4,59279.6,172871.0,-5814.0,11606.2,0.0,1221.0,False,exact Trader-class stress; random-drop variants use deterministic seeds

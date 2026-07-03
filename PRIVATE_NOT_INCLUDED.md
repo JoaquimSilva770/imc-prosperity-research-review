@@ -1,6 +1,6 @@
 # Private Components Not Included
 
-I keep this repo public-safe. It includes selected real competition data and high-level research summaries, but it does not copy final competition strategies, upload candidates, exact parameter values, replay logs, or platform results.
+I keep this repo public-safe. It includes selected real competition data, curated research summaries, signal scorecards, replay summaries, and stress-test tables. It does not copy final competition strategies, upload candidates, raw replay logs, platform logs, private handoffs, or deployable trader implementations.
 
 ## Excluded Strategy Code
 
@@ -23,16 +23,28 @@ I keep this repo public-safe. It includes selected real competition data and hig
 
 | Original Path | Reason Excluded | Sensitivity |
 |---|---|---|
-| `outputs/round*/` | Replay summaries, fills, scorecards, and diagnostics | High |
+| `outputs/round*/**/*.log` | Raw platform and replay logs expose implementation details and platform-specific behavior | High |
+| `outputs/round*/**/fill_log*.csv` | Full fill-level traces can reveal exact execution logic | High |
+| `outputs/round*/**/candidate_files/` | Candidate trader source files are deployable or near-deployable | High |
 | `archive/` | Handoffs, old strategy packs, screenshots, and personal artifacts | High |
 | `*.zip` handoff bundles | Bundled private strategy and result artifacts | High |
 
-## Excluded Backtest Results
+## Included Aggregated Research Outputs
+
+I do include selected aggregated outputs when they make the research process legible:
+
+- Round 3 signal rankings, IV residual summaries, markout tables, and fill-attribution summaries
+- Round 5 candidate boards, replay summaries, fill-quality summaries, deterministic stress tables, and MC-lite summaries
+
+These are included because the competition is over and they show research discipline without publishing the deployable implementation.
+
+## Excluded Backtest Artifacts
 
 | Original Path | Reason Excluded | Sensitivity |
 |---|---|---|
-| `outputs/round*/**/*.csv` | P&L by strategy, product, day, and variant | High |
-| `outputs/round*/**/*.md` | Candidate recommendations and platform-upload decisions | High |
+| Full raw fill logs and product-level trade traces | Too close to implementation behavior | High |
+| Upload manifests and platform decision packs | Too close to private competition workflow | High |
+| Exact candidate source files | Deployable strategy logic | High |
 
 ## Excluded Competition-Specific Artifacts
 

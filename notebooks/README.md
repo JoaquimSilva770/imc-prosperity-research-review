@@ -2,7 +2,7 @@
 
 These notebooks are the public-facing research walk-throughs for the repo.
 
-The first two notebooks use the curated competition-data layer included in this repo. The third notebook uses synthetic fills so I can show the diagnostic structure without publishing exact competition strategy logic.
+The notebooks mix real curated competition summaries with synthetic execution mechanics. I use the real tables where they explain the research process, and synthetic fills where publishing the exact strategy implementation would be the wrong artifact.
 
 1. `01_round1_market_structure_review.ipynb`
    - loads the raw Round 1 price and trade CSVs
@@ -19,4 +19,14 @@ The first two notebooks use the curated competition-data layer included in this 
    - tracks fills, inventory, cash, mark-to-market P&L, drawdown, and diagnostic flags
    - ranks variants by quality instead of raw P&L alone
 
-The notebooks do not import private strategy files, replay logs, upload candidates, exact parameters, or leaderboard results.
+4. `04_round3_voucher_surface_signal_review.ipynb`
+   - reviews the Round 3 VEV voucher strip as an options-style surface
+   - compares proxy-gap, imbalance, IV residual, markout, and fill-attribution evidence
+   - shows why some signals survived and others stayed as diagnostics
+
+5. `05_round5_execution_research_pipeline.ipynb`
+   - follows the Round 5 research path from family discovery to executable candidates
+   - reviews replay summaries, hardening checks, fill quality, active mean reversion, and stress tables
+   - emphasizes robustness checks instead of known-day max P&L
+
+The notebooks do not import private strategy files, raw replay logs, upload candidates, deployable order logic, or leaderboard results.
