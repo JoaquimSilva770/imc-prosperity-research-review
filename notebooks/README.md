@@ -2,7 +2,7 @@
 
 These notebooks are the public-facing research walk-throughs for the repo.
 
-The notebooks mix real curated competition summaries with synthetic execution mechanics. I use the real tables where they explain the research process, and synthetic fills where publishing the exact strategy implementation would be the wrong artifact.
+The notebooks mix real curated competition summaries with synthetic execution mechanics. I use real tables for the research trail and synthetic fills when the goal is to isolate mechanics rather than publish a complete strategy.
 
 1. `01_round1_market_structure_review.ipynb`
    - loads the raw Round 1 price and trade CSVs
@@ -29,4 +29,4 @@ The notebooks mix real curated competition summaries with synthetic execution me
    - reviews replay summaries, hardening checks, fill quality, active mean reversion, and stress tables
    - emphasizes robustness checks instead of known-day max P&L
 
-The notebooks do not import private strategy files, raw replay logs, upload candidates, deployable order logic, or leaderboard results.
+The notebooks do not import final strategy files, raw replay logs, upload candidates, submission-ready order logic, or leaderboard results.
