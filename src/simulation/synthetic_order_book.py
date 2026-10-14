@@ -10,6 +10,11 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from market_making.quote_skeleton import make_inventory_aware_quote
+
+
+FILL_COLUMNS = ["timestamp", "side", "price", "quantity", "mid_price"]
+
 
 def make_synthetic_market(
     *,
@@ -42,8 +47,8 @@ def make_synthetic_market(
     )
     market["top_depth"] = market["bid_volume_1"] + market["ask_volume_1"]
     market["book_imbalance"] = (
-        (market["bid_volume_1"] - market["ask_volume_1"]) / market["top_depth"]
-    )
+        market["bid_volume_1"] - market["ask_volume_1"]
+    ) / market["top_depth"]
     return market
 
 
@@ -65,33 +70,116 @@ def simulate_toy_fills(
     rows: list[dict[str, float | int | str]] = []
 
     for _, row in quotes.iterrows():
-        spread_to_mid_bid = max(float(row["mid_price"] - row["bid"]), 0.0)
-        spread_to_mid_ask = max(float(row["ask"] - row["mid_price"]), 0.0)
+        rows.extend(
+            _simulate_row_fills(
+                row,
+                rng,
+                base_fill_probability=base_fill_probability,
+                fill_size=fill_size,
+            )
+        )
 
-        bid_fill_prob = np.clip(base_fill_probability / (1.0 + spread_to_mid_bid), 0.0, 0.8)
-        ask_fill_prob = np.clip(base_fill_probability / (1.0 + spread_to_mid_ask), 0.0, 0.8)
+    return pd.DataFrame(rows, columns=FILL_COLUMNS)
 
-        if rng.random() < bid_fill_prob:
+
+def _simulate_row_fills(
+    row: pd.Series,
+    rng: np.random.Generator,
+    *,
+    base_fill_probability: float,
+    fill_size: int,
+) -> list[dict[str, float | int | str]]:
+    """Draw fills against one bid/ask pair, before either quote is updated."""
+
+    spread_to_mid_bid = max(float(row["mid_price"] - row["bid"]), 0.0)
+    spread_to_mid_ask = max(float(row["ask"] - row["mid_price"]), 0.0)
+
+    bid_fill_prob = np.clip(base_fill_probability / (1.0 + spread_to_mid_bid), 0.0, 0.8)
+    ask_fill_prob = np.clip(base_fill_probability / (1.0 + spread_to_mid_ask), 0.0, 0.8)
+
+    rows = []
+    for side, price_col, probability in (
+        ("buy", "bid", bid_fill_prob),
+        ("sell", "ask", ask_fill_prob),
+    ):
+        if rng.random() < probability:
             rows.append(
                 {
                     "timestamp": int(row["timestamp"]),
-                    "side": "buy",
-                    "price": float(row["bid"]),
+                    "side": side,
+                    "price": float(row[price_col]),
                     "quantity": int(fill_size),
                     "mid_price": float(row["mid_price"]),
                 }
             )
 
-        if rng.random() < ask_fill_prob:
-            rows.append(
-                {
-                    "timestamp": int(row["timestamp"]),
-                    "side": "sell",
-                    "price": float(row["ask"]),
-                    "quantity": int(fill_size),
-                    "mid_price": float(row["mid_price"]),
-                }
-            )
+    return rows
 
-    return pd.DataFrame(rows)
 
+def simulate_inventory_aware_market(
+    market: pd.DataFrame,
+    *,
+    fair_col: str = "fair_value",
+    base_spread_col: str = "spread",
+    inventory_skew: float = 0.05,
+    seed: int = 11,
+    base_fill_probability: float = 0.18,
+    fill_size: int = 1,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return chronological quotes and synthetic fills, starting with no position.
+
+    Each quote uses inventory from earlier timestamps. Both sides can fill at
+    that quote; their net quantity changes inventory for the next timestamp.
+    The fill model is shared with simulate_toy_fills and does not model queue
+    priority, latency, adverse selection or hard position limits.
+    """
+
+    quoted = (
+        market.sort_values("timestamp", kind="stable").reset_index(drop=True).copy()
+    )
+    rng = np.random.default_rng(seed)
+    inventory = 0.0
+    quote_rows = []
+    fill_rows = []
+
+    for _, row in quoted.iterrows():
+        inventory_before = inventory
+        quote = make_inventory_aware_quote(
+            fair_value=float(row[fair_col]),
+            base_spread=float(row[base_spread_col]),
+            inventory=inventory_before,
+            inventory_skew=inventory_skew,
+        )
+        quoted_row = row.copy()
+        quoted_row["bid"] = quote["bid"]
+        quoted_row["ask"] = quote["ask"]
+        row_fills = _simulate_row_fills(
+            quoted_row,
+            rng,
+            base_fill_probability=base_fill_probability,
+            fill_size=fill_size,
+        )
+        for fill in row_fills:
+            if fill["side"] == "buy":
+                inventory += fill["quantity"]
+            else:
+                inventory -= fill["quantity"]
+
+        quote_rows.append(
+            {
+                **quote,
+                "inventory_before": inventory_before,
+                "inventory_after": inventory,
+            }
+        )
+        fill_rows.extend(row_fills)
+
+    quote_state = pd.DataFrame(
+        quote_rows,
+        columns=["bid", "ask", "quote_mid", "inventory_before", "inventory_after"],
+        index=quoted.index,
+    )
+    for column in quote_state:
+        quoted[column] = quote_state[column]
+
+    return quoted, pd.DataFrame(fill_rows, columns=FILL_COLUMNS)
