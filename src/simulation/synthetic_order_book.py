@@ -1,9 +1,4 @@
-"""Synthetic order-book and fill generation.
-
-The data generated here is deliberately artificial. It exists to make market
-making mechanics easy to inspect without publishing competition data or
-strategy-specific logic.
-"""
+"""Simulate quotes and fills on a synthetic order book."""
 
 from __future__ import annotations
 
@@ -22,7 +17,7 @@ def make_synthetic_market(
     seed: int = 7,
     start_mid: float = 100.0,
 ) -> pd.DataFrame:
-    """Create a toy mid-price, spread, and top-of-book volume table."""
+    """Generate a random walk for the mid, with spreads and sizes at the best quotes."""
 
     rng = np.random.default_rng(seed)
     timestamps = np.arange(periods)
@@ -59,7 +54,7 @@ def simulate_toy_fills(
     base_fill_probability: float = 0.18,
     fill_size: int = 1,
 ) -> pd.DataFrame:
-    """Simulate toy fills from a quote table.
+    """Draw fills from a table of fixed quotes.
 
     Expected columns are `timestamp`, `bid`, `ask`, and `mid_price`. The fill
     model is simple: buy and sell fills are random draws with a small adjustment

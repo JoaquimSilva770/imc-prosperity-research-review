@@ -1,17 +1,9 @@
-# Future Monte Carlo Simulation Plan
+# Round 5 execution stress tests
 
-Monte Carlo is a future robustness layer, not the immediate Round 5 setup focus.
+At the start of the round I wanted to know how much of the result depended on receiving every fill. The [saved simulations](../research_outputs/phase4_3_v11_bookflow_guard_stress_mc/phase4_3_v11_mc_lite_summary.csv) use 100 seeds per scenario on the same three days.
 
-Perturbations to add later:
+I varied the share of fills retained, dropped timestamps and applied random slippage of up to two ticks. The [deterministic replays](../research_outputs/phase4_3_v11_bookflow_guard_stress_mc/phase4_3_v11_deterministic_stress.csv) also show the effect of worsening execution prices by a fixed number of ticks.
 
-- Price noise applied to mid-price paths.
-- Spread widening and narrowing.
-- Lower fill probability for passive orders.
-- Random missing timestamps.
-- Delayed signals and stale history.
-- Trade slippage.
-- Inventory shocks.
-- Day order randomization.
-- Regime shifts between structural families.
+The comparable 50% fill scenarios give a fifth percentile for total P&L of 486,367 for the baseline and 570,163 with the order-book filter. The lowest total was slightly worse with the filter. These figures describe execution risk conditional on the original price paths.
 
-MC should stress candidate robustness. It should not be used to tune constants until they maximize synthetic PnL.
+The original plan also covered mid-price noise, spread changes, random delays, inventory shocks, shuffled day order and regime changes. The saved Monte Carlo table does not establish how the strategy performs under those conditions.

@@ -1,104 +1,38 @@
-# IMC Prosperity Research Review
+# IMC Prosperity 4
 
-I built this as a public review of my IMC Prosperity trading-challenge research process.
+In Round 5, the five PEBBLES prices added up to almost 50,000. I could estimate the fifth price from the other four with very little error. Trading that relationship meant getting all five legs filled. In the first aggressive replay, the strategy finished each day long 20 units of every leg.
 
-The repo focuses on the parts of algorithmic trading research that matter beyond one competition submission: market structure, fair-value thinking, options-style relative value, inventory risk, P&L attribution, execution diagnostics, stress testing, and implementation discipline.
-
-I include a curated layer of real competition data, research summaries, signal scorecards, replay summaries, and stress-test tables where they help explain the process. I do not include final competition strategy code, execution traces, submission-ready order logic, submission bundles, or strategy archives.
-
-## Research Focus
-
-The central question is:
-
-> How do I evaluate a market-making strategy beyond headline P&L?
-
-I break that into practical research problems:
-
-- How do fair-value estimates translate into quotes?
-- How does inventory change realised and mark-to-market P&L?
-- When does spread capture become adverse selection?
-- Which diagnostics reveal overtrading, stale fair value, or bad cost assumptions?
-- How should strategy variants be compared without only ranking by total P&L?
-- When does a clean structural relationship fail once spread, fills, and inventory are added?
-
-## What I Show Here
-
-- synthetic order-book and fill generation
-- placeholder fair-value estimates
-- generic quote scaffolding around fair value
-- inventory tracking and risk summaries
-- P&L decomposition into realised, mark-to-market, spread capture, costs, and inventory penalty
-- diagnostics for common strategy failure modes
-- clean notebook-style research flow backed by reusable Python modules
-- tests for the core mechanics
-- curated real competition data from selected rounds
-- Round 3 voucher-surface, signal-ranking, markout, and fill-attribution summaries
-- Round 5 candidate boards, replay summaries, fill-quality checks, and stress-test tables
-
-## What I Exclude
-
-I keep the actual competition work separate. In particular, I exclude:
-
-- final strategy code
-- exact quote logic
-- exact thresholds and fair-value formulas
-- exact position limits and order sizing
-- submission bundles
-- full execution traces
-- archived working bundles and submission-ready files
-- leaderboard results
-
-See [PUBLICATION_BOUNDARY.md](PUBLICATION_BOUNDARY.md) for the publication boundary.
-
-## Real Competition Data Included
-
-The `competition_data/` folder contains selected research artifacts:
-
-- `round1/`: raw Round 1 price and trade CSVs
-- `round2/`: raw Round 2 price and trade CSVs
-- `round3/summaries/`: curated Round 3 metadata, option-surface summaries, and activity summaries
-- `round3/research_outputs/`: selected signal rankings, IV residual summaries, markouts, and fill-attribution tables
-- `round5/reports/`: high-level Round 5 product profiles, family groupings, correlation summaries, and validation notes
-- `round5/research_outputs/`: selected candidate boards, replay summaries, fill-quality checks, and stress summaries
-
-I keep this layer curated. It is enough to show real market structure and research takeaways without turning the repo into an archive of execution traces, submission bundles, and strategy files.
-
-## Repository Layout
-
-```text
-imc-prosperity-research-review/
-  docs/                 Research notes and methodology
-  competition_data/     Curated real competition data and summaries
-  notebooks/            Public-facing research notebooks
-  src/                  Reusable research modules
-  tests/                Unit tests for core mechanics
-```
+The [Round 5 notebook](notebooks/05_round5_execution_research_pipeline.ipynb) follows that basket, a four-product market maker and an active mean-reversion strategy. I compare daily P&L with inventory at the close and check what happens when fewer orders fill.
 
 ## Notebooks
 
-The notebook layer is designed to read like a research review rather than a strategy archive:
+| Study | Data | What I checked |
+|---|---|---|
+| [Round 1 order books](notebooks/01_round1_market_structure_review.ipynb) | Competition price and trade files | How spreads and depth varied across three days |
+| [Round 5 product families](notebooks/02_round5_family_and_trend_review.ipynb) | Reports for 50 products | Whether products with similar names moved together |
+| [Inventory and quotes](notebooks/03_strategy_variant_diagnostics.ipynb) | Simulated quotes and fills | How earlier fills change the next quote and the risk of carrying inventory |
+| [Round 3 vouchers](notebooks/04_round3_voucher_surface_signal_review.ipynb) | Strike, markout and fill summaries | How the same signal looks when I post a bid or cross the spread |
+| [Round 5 execution](notebooks/05_round5_execution_research_pipeline.ipynb) | Replay and stress results | Which ideas still worked under less favourable fill assumptions |
 
-- `01_round1_market_structure_review.ipynb`: raw Round 1 market structure, spreads, depth, trade activity, and product profiles
-- `02_round5_family_and_trend_review.ipynb`: Round 5 family profiles, correlation stability, lead-lag notes, and fair-value hypotheses
-- `03_strategy_variant_diagnostics.ipynb`: synthetic strategy-variant diagnostics for fills, inventory, P&L attribution, drawdown, and failure flags
-- `04_round3_voucher_surface_signal_review.ipynb`: Round 3 voucher-surface structure, signal ranking, IV residuals, markouts, and strike-allocation decisions
-- `05_round5_execution_research_pipeline.ipynb`: Round 5 research funnel from discovery to execution replay, hardening, active mean reversion, and stress testing
+The [data notes](DATA_SOURCES.md) distinguish the calculations you can repeat from the competition files and the results I saved from earlier runs. The competition submissions and full replay engine are separate. All P&L figures refer to simulations or local replays.
 
-## Setup
+## How I measure P&L
+
+In the synthetic example I value the inventory at the current mid after each fill, add the cash balance and deduct cumulative fees. I report estimated spread capture separately. Drawdown, peak inventory and turnover affect the [score used to compare variants](docs/pnl_driver_review.md).
+
+## Run locally
+
+From the repository root in macOS or Linux, run
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+python -m pytest -q
 ```
 
-Run the tests:
-
-```bash
-PYTHONPATH=src pytest
-```
-
-## Example Usage
+Open the notebooks with `jupyter notebook notebooks/`. To try the quote calculation in the same terminal, start `python` and run
 
 ```python
 from simulation.synthetic_order_book import make_synthetic_market
@@ -107,9 +41,12 @@ from market_making.quote_skeleton import make_inventory_aware_quote
 
 market = make_synthetic_market(seed=11)
 market["fair_value"] = rolling_fair_value(market["mid_price"], window=20)
-quote = make_inventory_aware_quote(fair_value=0.50, base_spread=0.04, inventory=3)
+last = market.iloc[-1]
+for inventory in (0, 3):
+    quote = make_inventory_aware_quote(
+        fair_value=last["fair_value"], base_spread=last["spread"], inventory=inventory
+    )
+    print(inventory, quote)
 ```
 
-## Disclaimer
-
-I present this as an educational research review. It is not financial advice, not a live trading strategy, and not a submission-ready IMC Prosperity trader. Some notebooks use real curated competition summaries; the reusable strategy mechanics are simplified so the research process is visible without publishing a complete competition implementation.
+With the default skew of 0.05, holding three units shifts both quotes down by 0.15. [Notebook 03](notebooks/03_strategy_variant_diagnostics.ipynb) takes the inventory from the preceding fills.

@@ -1,26 +1,15 @@
-# Round 5 Validation Manifest
+# Round 5 validation plan
 
-## No Overfit Rules
+The three available days allowed three ways to hold out a full day.
 
-- No timestamp-specific strategy rules.
-- No day-specific thresholds.
-- No choosing parameters because they maximize total PnL on days 2/3/4.
-- No tuning on all days and reporting those same days as validation.
-- No product-specific magic constants unless justified by stable structure.
-- No “this made the most PnL once, therefore use it”.
-- Do not use the known `profit_and_loss` column as a strategy target.
-- Do not repeatedly adjust strategy after viewing holdout failures.
+| Research days | Held-out day |
+|---|---|
+| 2 and 3 | 4 |
+| 2 and 4 | 3 |
+| 3 and 4 | 2 |
 
-## Leave-One-Day-Out Protocol
+I used these splits to check whether a relationship persisted when a day was left out. Only the first split runs strictly forward in time. The others measure stability across days.
 
-- Train/research on days 2 and 3, validate on day 4.
-- Train/research on days 2 and 4, validate on day 3.
-- Train/research on days 3 and 4, validate on day 2.
+The plan excluded day-specific thresholds, timestamp rules and the supplied `profit_and_loss` column as a target. Once a result has informed a change to the strategy, that day can no longer serve as an independent test of the revised rule.
 
-Thresholds should be predeclared or chosen from structural reasoning, not optimized independently for each split.
-
-## Candidate Reporting
-
-Every candidate strategy should report PnL by day, worst-day PnL, average PnL, median PnL, drawdown, turnover, final inventory, max inventory, fill count, parameter sensitivity, why it should generalize, and why it might fail.
-
-Rank by robust quality, not max total PnL.
+The [shortlist](../research_outputs/phase1_basics/phase1_strategy_candidate_shortlist.csv) includes held-out fit measures for the PEBBLES replication tests. For the later replays I compare total and worst-day P&L, drawdown, fills, turnover and inventory where available. A replay over all three days is an in-sample result.

@@ -25,7 +25,7 @@ def inventory_summary(inventory: pd.Series) -> dict[str, float]:
 
 
 def inventory_penalty(inventory: pd.Series, *, penalty_rate: float = 0.01) -> pd.Series:
-    """Apply a quadratic toy penalty to inventory exposure."""
+    """Apply a quadratic penalty to inventory exposure."""
 
     return penalty_rate * inventory.pow(2)
 

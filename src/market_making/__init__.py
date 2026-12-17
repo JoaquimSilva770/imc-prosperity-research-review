@@ -1,2 +1,2 @@
-"""Fair-value and quote scaffolding."""
+"""Fair value estimates and inventory-adjusted quotes."""
 

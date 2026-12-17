@@ -1,15 +1,13 @@
-# Market-Making Concepts
+# Quoting around fair value
 
-The public examples use a simplified market-making loop:
+[Notebook 03](../notebooks/03_strategy_variant_diagnostics.ipynb) compares a rolling mean of the mid with an exponentially weighted average. For each variant I shift the estimated fair value down when I am long and up when I am short.
 
-1. Estimate fair value.
-2. Choose a bid and ask around that fair value.
-3. Adjust quotes for inventory pressure.
-4. Simulate fills.
-5. Mark inventory to the current mid price.
-6. Separate spread capture from mark-to-market risk.
+```text
+quote midpoint = fair value - inventory * skew
+bid = quote midpoint - half spread
+ask = quote midpoint + half spread
+```
 
-The key trade-off is not just quote width. It is the interaction between fill probability, adverse selection, inventory accumulation, and execution costs.
+The [quote function](../src/market_making/quote_skeleton.py) also applies a price floor. The [simulator](../src/simulation/synthetic_order_book.py) draws bid and ask fills separately at each timestamp. Quotes further from the mid are less likely to fill. If both sides fill, their signed quantities offset before I set the next quote.
 
-The quote functions in `src/market_making/` are scaffolding. They are not copied from the competition strategy.
-
+The simulation omits queue priority, latency, adverse selection and hard inventory limits. The three variants change several settings together, so the results cannot isolate the effect of skew.

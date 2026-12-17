@@ -29,7 +29,7 @@ def diagnostic_flags(
 
 
 def variant_scorecard(variants: pd.DataFrame) -> pd.DataFrame:
-    """Rank synthetic strategy variants by risk-adjusted quality, not raw P&L alone."""
+    """Rank variants by net P&L less drawdown, inventory and turnover penalties."""
 
     frame = variants.copy()
     frame["drawdown_penalty"] = frame["max_drawdown"].abs()

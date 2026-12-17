@@ -54,7 +54,7 @@ def spread_capture(fills: pd.DataFrame, *, mark_col: str = "mid_price") -> pd.Se
 
 
 def attribution_summary(fills: pd.DataFrame, *, fee_per_unit: float = 0.0) -> dict[str, float]:
-    """Summarise realised mechanics for a synthetic fill table."""
+    """Return marked P&L after fees, fill count, inventory and estimated spread capture."""
 
     state = mark_to_market(add_inventory_and_cash(fills, fee_per_unit=fee_per_unit))
     if state.empty:

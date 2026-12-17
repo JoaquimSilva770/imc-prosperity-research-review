@@ -1,4 +1,4 @@
-"""Generic quote scaffolding around fair value."""
+"""Set bid and ask prices from fair value, spread and inventory."""
 
 from __future__ import annotations
 
@@ -13,11 +13,7 @@ def make_inventory_aware_quote(
     inventory_skew: float = 0.05,
     min_price: float = 0.0,
 ) -> dict[str, float]:
-    """Create a toy bid/ask quote around fair value.
-
-    Positive inventory shifts the quote midpoint lower, which makes selling more
-    attractive than buying in the toy model.
-    """
+    """Shift the quote midpoint down for long inventory and up for short inventory."""
 
     quote_mid = fair_value - inventory * inventory_skew
     half_spread = base_spread / 2
@@ -34,7 +30,7 @@ def add_quotes_to_market(
     inventory_col: str = "inventory_before",
     inventory_skew: float = 0.05,
 ) -> pd.DataFrame:
-    """Add toy bid/ask quotes to a market table."""
+    """Calculate quotes using the inventory supplied on each row."""
 
     rows = []
     for _, row in market.iterrows():

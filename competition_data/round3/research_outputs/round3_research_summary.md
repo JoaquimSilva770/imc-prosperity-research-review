@@ -1,62 +1,27 @@
-# Round 3 Analysis Pack V1
+# Round 3 vouchers and the underlying
 
-## What are the main behaviors of `HYDROGEL_PACK` and `VELVETFRUIT_EXTRACT`?
+## Order books
 
-- `HYDROGEL_PACK` looks like the cleaner market-making product: average spread is about `15.72`, average top depth is `24.80`, deeper levels are visible throughout the day, and lag-1 return autocorrelation stays negative around `-0.129`.
-- `VELVETFRUIT_EXTRACT` is tighter and more directional: average spread is about `4.99`, average top depth is `75.63`, deeper levels are only partial, and closes move upward across the sample (`day 0 close 5244.0, day 1 close 5265.5, day 2 close 5295.5`).
-- Both underlyings still show short-horizon mean reversion in returns, but the cleaner reusable signal is top-of-book imbalance rather than raw trend chasing.
+`HYDROGEL_PACK` traded with an average spread of about 15.72 and top depth of 24.80. `VELVETFRUIT_EXTRACT` (VFE) had a narrower spread of 4.99 and more depth at the best quotes, averaging 75.63. VFE closed at 5,244.0, 5,265.5 and 5,295.5 on days 0, 1 and 2. That upward drift alone was a poor guide to its next move.
 
-## Which voucher relationships look most exploitable?
+The [five-tick signal rankings](signal_ranking_summary.csv) put order-book imbalance ahead of the trend signal. Average oriented correlations were 0.142 for VFE imbalance and 0.135 for HYDROGEL_PACK imbalance. The gap between VFE and the price inferred from `VEV_4000` averaged 0.094 on the same measure.
 
-- The strongest structural relationship is the deep ITM synthetic proxy: `VEV_4000_proxy` has mean absolute error around `0.244` and RMSE `0.817` against `VELVETFRUIT_EXTRACT`.
-- The voucher surface is almost perfectly well-behaved in the sample: monotonicity violations are zero, and convexity failures are essentially absent.
-- Neighbor-strike anchors look more promising than a single smooth full-surface fit for center strikes such as `VEV_5200` and `VEV_5300`, especially when local books get sparse.
-- `VEV_6000` and `VEV_6500` are not behaving like normal continuously-valued options; they live in a persistent `0/1` quote regime and should be treated separately.
+## Strike selection
 
-## Implied Volatility Structure
+I added the strike to the price of a deep in-the-money voucher to estimate the VFE spot price. The mean absolute error of the 4,000-strike estimate was about 0.244, with RMSE of 0.817. For the middle strikes I also compared prices with neighbouring vouchers.
 
-- Black-Scholes call IV is computed with `spot = VELVETFRUIT_EXTRACT mid`, `r = 0`, `q = 0`, and a constant `tau = 5/365` years across days 0/1/2. This keeps the relative surface interpretable, but the absolute IV level depends on that fixed maturity convention.
-- Deep ITM proxy spot checks remain very tight: the `VEV_4000` / `VEV_4500` proxy basket tracks the underlying within about `0.338` on average, so spot-definition error is not the main IV driver.
-- The standard-regime voucher surface averages about `0.274` implied vol and the day-level quadratic fit runs at roughly `0.011` RMSE, which is tight enough for residual-style monitoring but not perfect enough to treat the fit as ground truth.
-- The clear special regimes are still `DEEP_ITM_NEAR_PARITY` (`VEV_4000`, `VEV_4500`) and `FLOOR_PINNED_OTM` (`VEV_6000`, `VEV_6500`); they are IV-reportable, but they are excluded from the smooth surface fit because they distort the cross-section.
-- Bucket-level IV residuals were more stable on day 1 than on day 2 only marginally (`corr 0.039` vs `0.040`), so IV residuals look more like a supporting relative-value diagnostic than a standalone first signal.
-- Persistent rich names versus the fitted IV surface: `none`. Persistent cheap names: `VEV_5400`.
+I calculated Black-Scholes implied volatilities using the VFE mid, zero rates and dividends, and five days to expiry on all three days. Holding maturity fixed makes the fitted levels sensitive to this convention. The fit used the middle six strikes. The 4,000 and 4,500 strikes tracked intrinsic value closely, while the 6,000 and 6,500 strikes stayed at a zero bid and an ask of one.
 
-## What are the most important execution edge cases?
+The [fit statistics](voucher_iv_fit_stability.csv) and [strike residuals](voucher_iv_surface_residuals.csv) describe the surface. The next question was whether a price difference survived execution.
 
-- Trade prints are overwhelmingly at the touch or at special zero prices; the touch-share is above `99.9%` on average and inside-spread prints are basically absent.
-- The sparsest books are `VEV_5400`, `VEV_5500`, `VEV_6000`, and `VEV_6500`, with average top-only shares of `90.2%`, `96.0%`, `100.0%`, and `100.0%`.
-- `VEV_6000` and `VEV_6500` spend the entire sample in a zero-bid / one-ask regime, and their public trades are special zero trades rather than normal quote interactions.
+## Entry price and markouts
 
-## Which ideas look robust enough to test in a first baseline strategy?
+In the [VFE validation sample](vfe_signal_markouts.csv), the medium proxy-gap and imbalance signal had 137 observations at the five-tick horizon. Its average move before spread was 0.74. Half the spread averaged 2.38. Assuming a passive fill gave an estimated 3.12 per unit, while crossing the spread gave -1.64. The passive estimate depends on actually getting the fill.
 
-- `VELVETFRUIT_EXTRACT_imbalance`: recommendation `test_first`, average oriented correlation `0.142`, average oriented quintile spread `0.7741`.
-- `HYDROGEL_PACK_imbalance`: recommendation `test_first`, average oriented correlation `0.135`, average oriented quintile spread `0.5416`.
-- `VELVETFRUIT_EXTRACT_proxy_gap_from_VEV_4000`: recommendation `test_first`, average oriented correlation `0.094`, average oriented quintile spread `0.6845`.
-- `VEV_5300_neighbor_mispricing`: recommendation `monitor`, average oriented correlation `0.062`, average oriented quintile spread `0.1868`.
-- `VELVETFRUIT_EXTRACT_mean_reversion_20`: recommendation `monitor`, average oriented correlation `0.034`, average oriented quintile spread `0.1782`.
+For the 5,300 strike, the medium IV residual group had 793 validation observations at 20 ticks. The [markout table](iv_residual_markouts.csv) gives 1.16 for a passive entry and -1.00 for an aggressive one. I kept the residual as a pricing check.
 
-## Which hypotheses should be rejected for now?
+## Allocation
 
-- `VEV_5400_neighbor_mispricing` is not stable enough yet; average oriented correlation is `0.012`.
-- `VOUCHERS_curve_mispricing` is not stable enough yet; average oriented correlation is `0.004`.
-- `VELVETFRUIT_EXTRACT_trend10` is not stable enough yet; average oriented correlation is `-0.007`.
-- `VEV_5200_neighbor_mispricing` is not stable enough yet; average oriented correlation is `-0.049`.
-- A single global smooth extrinsic curve is not a standalone entry signal yet; it works better as a fair-value sanity check than as direct alpha.
-- Pure short-horizon trend following in `VELVETFRUIT_EXTRACT` does not hold up cleanly across the validation and holdout days.
-- Treating `VEV_6000` and `VEV_6500` as normal option books should be rejected for now; they behave like sparse queue products or lottery tickets.
+I used `VEV_5300` as the benchmark. In the [strike comparison](evidence_matrix_by_strike.csv), the 5,200 strike ranked first frequently but both reported directional markouts after spread were negative. The 5,400 and 5,500 strikes also had limited evidence for a larger position.
 
-## What open questions remain?
-
-- Does the `VEV_4000` synthetic proxy lead the underlying enough in live simulation to justify trading off the proxy gap rather than using it only as a fair anchor?
-- Are `VEV_5200` / `VEV_5300` better valued from neighboring strikes, from the underlying plus extrinsic, or from a hybrid rule that switches by book sparsity?
-- Is the upward `VELVETFRUIT_EXTRACT` drift on day 2 a persistent state or just a sample-specific directional move?
-- The TTE treatment still needs to stay explicit in later modeling; this pack assumes the same declared expiry structure across day 0/1/2.
-
-## First Strategy Candidates
-
-- `HYDROGEL_PACK` fair-value market making with strong inventory skew and imbalance gating.
-- `VELVETFRUIT_EXTRACT` fair-value quoting with imbalance confirmation, but without committing to a pure momentum model.
-- Deep ITM proxy anchoring for `VELVETFRUIT_EXTRACT` using `VEV_4000` and `VEV_4500` as sanity checks on spot fair value.
-- Neighbor-strike relative-value quoting for `VEV_5200` to `VEV_5400`, especially when local books collapse to top-only quotes.
-- Separate zero/one queue rules for `VEV_6000` and `VEV_6500`, including special treatment of zero-price public trades.
+The [allocator replays](allocator_summary.csv) put the reference at 2,537 and the version with smaller positions in other strikes at 2,547. A difference of ten units on the same sample gave me little reason to move capacity away from the benchmark.
